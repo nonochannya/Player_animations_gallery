@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Da-Dash Player Animations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>- Da-Dash Player Animations & States</h1>
+    <p class="subtitle">View, preview, and download all player animations/states</p>
+  </header>
+
+  <main>
+    <div class="gallery" id="gallery"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Da-Dash Project</p>
+  </footer>
+
+<script>
+  async function loadAnimations() {
+    const response = await fetch('data.json');
+    const animations = await response.json();
+    const gallery = document.getElementById('gallery');
+
+    // Group animations by category
+    const grouped = {};
+    animations.forEach(a => {
+      if (!grouped[a.category]) grouped[a.category] = [];
+      grouped[a.category].push(a);
+    });
+
+    // Build sections
+    for (const [category, list] of Object.entries(grouped)) {
+      // Section header
+      const section = document.createElement('div');
+      section.className = 'section';
+      section.innerHTML = `<h2 class="category">${category}</h2>`;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+
+      list.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="animations/${a.file}" alt="${a.name}" />
+          <div class="info">
+            <h3>${a.name}</h3>
+            ${a.note ? `<p>${a.note}</p>` : ''}
+            <a class="download" href="animations/${a.file}" download>⬇ Download</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      section.appendChild(grid);
+      gallery.appendChild(section);
+    }
+  }
+
+  loadAnimations();
+</script>
+
+</body>
+</html>

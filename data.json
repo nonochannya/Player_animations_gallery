@@ -1,0 +1,56 @@
+[
+  {
+    "category": "Main Gameplay",
+    "file": "idle.gif",
+    "name": "Idle",
+    "note": "Default standing state"
+  },
+  {
+    "category": "Main Gameplay",
+    "file": "run.gif",
+    "name": "Run",
+    "note": "Used for basic forward movement"
+  },
+  {
+    "category": "Main Gameplay",
+    "file": "jump.gif",
+    "name": "Jump",
+    "note": "Triggered when jumping from the ground"
+  },
+  {
+    "category": "Main Gameplay",
+    "file": "dash.gif",
+    "name": "basic dash",
+    "note": "a basic left/right dash"
+  },
+  {
+    "category": "Main Gameplay",
+    "file": "repairing.gif",
+    "name": "repairing",
+    "note": "repairing state used as a way to upgrade the robot skills"
+  },
+  {
+    "category": "Story Animations",
+    "file": "dead.png",
+    "name": "Disactivated",
+    "note": "the state when the robot is disactivate NOTE this is not a dead animation"
+  },
+  {
+    "category": "Main Gameplay",
+    "file": "scanning.gif",
+    "name": "scanning",
+    "note": "the scanning state"
+  },
+  {
+    "category": "Story Animations",
+    "file": "think.gif",
+    "name": "thinking",
+    "note": "story animation"
+  },
+  {
+    "category": "Story Animations",
+    "file": "checking.gif",
+    "name": "checking",
+    "note": "story animation"
+  }
+]
